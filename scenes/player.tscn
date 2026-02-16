@@ -1,0 +1,96 @@
+[gd_scene load_steps=10 format=3 uid="uid://bfkpgy1inw47a"]
+
+[ext_resource type="PackedScene" uid="uid://c6cpt3da3p5bj" path="res://assets/Character/Character.gltf" id="1_6bd6g"]
+[ext_resource type="Script" uid="uid://dj7kkc30870fs" path="res://resources/scripts/player.gd" id="2_vlj5r"]
+[ext_resource type="AudioStream" uid="uid://dpom13a14fj6h" path="res://resources/audio/Jump.ogg" id="3_oyr7h"]
+[ext_resource type="ArrayMesh" uid="uid://f7yeq5hspahb" path="res://assets/Nature/Cloud_1.obj" id="4_p8meq"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_j7bwo"]
+radius = 0.8
+height = 3.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7ndo2"]
+transparency = 1
+albedo_color = Color(1, 1, 1, 0.392157)
+
+[sub_resource type="Curve" id="Curve_tl2o6"]
+_limits = [-200.0, 200.0, 0.0, 1.0]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_t3upm"]
+curve = SubResource("Curve_tl2o6")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_fm3p5"]
+emission_shape = 6
+emission_ring_axis = Vector3(0, 0, 1)
+emission_ring_height = 1.0
+emission_ring_radius = 1.0
+emission_ring_inner_radius = 0.0
+emission_ring_cone_angle = 90.0
+gravity = Vector3(0, 9.8, 0)
+radial_accel_min = 6.0
+radial_accel_max = 8.0
+radial_accel_curve = SubResource("CurveTexture_t3upm")
+scale_min = 0.05
+scale_max = 0.3
+
+[node name="Player" groups=["Player"] instance=ExtResource("1_6bd6g")]
+collision_mask = 15
+script = ExtResource("2_vlj5r")
+
+[node name="Skeleton3D" parent="CharacterArmature" index="0"]
+bones/1/position = Vector3(0.5472354, 0.85846066, -0.50300425)
+bones/1/rotation = Quaternion(1.0755476e-05, -0.07812046, 0.9969439, -1.1191877e-06)
+bones/2/position = Vector3(0.0021529857, 1.1633724, 0.15489031)
+bones/2/rotation = Quaternion(-3.5526934e-15, 1.1920933e-07, -8.470341e-22, 1)
+bones/4/rotation = Quaternion(0.18218523, 4.3070813e-07, 1.1260784e-07, 0.9832642)
+bones/5/rotation = Quaternion(-0.013158749, -8.322606e-07, -2.9428584e-09, 0.9999134)
+bones/6/rotation = Quaternion(-0.027065473, 6.777682e-07, -1.8720263e-09, 0.99963367)
+bones/7/rotation = Quaternion(-0.10674738, -0.00027390115, 2.9326487e-05, 0.9942861)
+bones/9/rotation = Quaternion(-0.16957995, -0.0034885877, -0.016185787, 0.9853773)
+bones/10/rotation = Quaternion(-0.37975028, -0.0824099, 0.19947223, 0.8995606)
+bones/12/rotation = Quaternion(-0.16957998, 0.0034885632, 0.016185822, 0.98537743)
+bones/13/rotation = Quaternion(-0.37975022, 0.082409814, -0.19947217, 0.89956063)
+bones/14/position = Vector3(0.1315105, 0.14112833, 0.014702836)
+bones/14/rotation = Quaternion(-0.03513009, 0.01216738, -0.4102543, 0.9112131)
+bones/15/rotation = Quaternion(0.32050282, 0.74301094, 0.58628446, -0.038514048)
+bones/16/rotation = Quaternion(0.08137428, 0.16289513, -0.3858699, 0.9044047)
+bones/17/rotation = Quaternion(0.012537897, 0.018195188, -0.006543071, 0.9997345)
+bones/18/position = Vector3(-0.13023362, 0.1411283, 0.014702953)
+bones/18/rotation = Quaternion(-0.035129864, -0.012166826, 0.4102544, 0.91121304)
+bones/19/rotation = Quaternion(0.5453208, 0.091864936, -0.27743116, -0.7856322)
+bones/20/rotation = Quaternion(-0.0037843373, -0.24173397, 0.3395757, 0.90897673)
+bones/21/rotation = Quaternion(0.012537915, -0.0181952, 0.0065430696, 0.9997345)
+bones/22/rotation = Quaternion(0.91671497, 0.023000088, 0.00604482, -0.39883372)
+bones/23/rotation = Quaternion(0.42067227, 0.0058566844, 0.017998638, 0.9070152)
+bones/24/position = Vector3(-0.5365227, -0.18147814, -0.19150397)
+bones/24/rotation = Quaternion(0.78041637, -0.022297747, -0.01984303, 0.6245474)
+bones/25/rotation = Quaternion(0.43948856, -0.0062305373, -0.017872466, 0.89804876)
+bones/26/rotation = Quaternion(-3.5526934e-15, 1.1920937e-07, -8.470344e-22, 1)
+bones/27/position = Vector3(-0.54461235, 0.661288, 0.31748712)
+bones/27/rotation = Quaternion(-7.85402e-06, 0.70295197, 0.7112374, -7.762523e-06)
+bones/28/position = Vector3(-0.54118264, 0.50340855, 0.96314657)
+bones/28/rotation = Quaternion(-3.552734e-15, -5.9604645e-07, 3.3881257e-21, 1)
+
+[node name="AnimationPlayer" parent="." index="1"]
+autoplay = "Wave"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." index="2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0.2)
+shape = SubResource("CapsuleShape3D_j7bwo")
+
+[node name="AudioJump" type="AudioStreamPlayer" parent="." index="3"]
+stream = ExtResource("3_oyr7h")
+volume_db = -8.2
+
+[node name="GPUParticles3D" type="GPUParticles3D" parent="." index="4"]
+material_override = SubResource("StandardMaterial3D_7ndo2")
+emitting = false
+amount = 10
+lifetime = 0.3
+randomness = 1.0
+process_material = SubResource("ParticleProcessMaterial_fm3p5")
+draw_pass_1 = ExtResource("4_p8meq")
+
+[connection signal="animation_finished" from="AnimationPlayer" to="." method="_on_animation_player_animation_finished"]
